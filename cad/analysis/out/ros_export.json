@@ -1,0 +1,42 @@
+{
+  "base_mass": 4.263533024280002,
+  "base_com": [
+    -0.00350322789295718,
+    0.0007905476609983557,
+    0.0078061152373864046
+  ],
+  "wheel_mass": 0.36999999999999983,
+  "wheel_com": [
+    2.442241508668927e-06,
+    -0.00040097334499050036,
+    4.0657665380437746e-05
+  ],
+  "wheel_I_axle_cad": 0.00037710512597646784,
+  "rotor_reflected": 0.0036,
+  "wheel_I_axle_sim": 0.003977105125976468,
+  "torque_max": 1.201,
+  "max_wheel_speed": 19.6,
+  "lidar_z": 0.115,
+  "meshes": {
+    "base_aluminium": 2168,
+    "base_steel": 1688,
+    "base_motor": 1024,
+    "base_battery": 12,
+    "base_pcb_red": 24,
+    "base_brass": 2048,
+    "base_terminal": 24,
+    "base_black": 1096,
+    "base_pcb_green": 12,
+    "base_heatsink": 12,
+    "base_pcb_black": 12,
+    "base_pcb_blue": 12,
+    "base_estop_yellow": 128,
+    "base_estop_red": 128,
+    "base_pcb_purple": 12,
+    "base_plastic": 128,
+    "base_led": 12,
+    "wheel_wheel": 4728,
+    "wheel_rubber": 16384,
+    "wheel_steel": 2176
+  }
+}

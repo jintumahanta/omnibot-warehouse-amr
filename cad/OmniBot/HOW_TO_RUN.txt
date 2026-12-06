@@ -1,0 +1,13 @@
+OmniBot - Fusion 360 script
+
+1. Fusion 360 > UTILITIES tab > ADD-INS > Scripts and Add-Ins   (or press Shift+S)
+2. Click the "+" button > "Script or add-in from device"
+   (older Fusion: Scripts tab > green "+" next to "My Scripts")
+3. Select THIS folder (the one that contains OmniBot.py) > Select Folder
+4. Click "OmniBot" in the list > Run
+5. Wait about 1 minute. A message box shows the result. Take a screenshot, click OK.
+
+Results are written to the "exports" folder inside this folder:
+OmniBot.step, OmniBot.f3d, view_iso/top/front/side.png, fusion_report.json
+
+To change a dimension: edit omni_spec.py, run analysis/mass_props.py, run the script again.

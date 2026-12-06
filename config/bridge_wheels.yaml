@@ -1,0 +1,61 @@
+# ROS <-> Gazebo bridge for drive_mode:=wheels (world: omni_world, model: omni_robot)
+# Differences from bridge.yaml (velocity mode):
+#   * no /tf from Gazebo: odom->base_link now comes from the EKF (wheel odometry + IMU)
+#   * Gazebo's exact pose goes to /odom_gt, used ONLY to score the results
+#   * no /base_cmd_vel: the wheels move the robot
+
+# --- Gazebo -> ROS ---
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/odom_gt"
+  gz_topic_name: "/model/omni_robot/odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/joint_states"
+  gz_topic_name: "/world/omni_world/model/omni_robot/joint_state"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "gz.msgs.Model"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/scan"
+  gz_topic_name: "/scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "/imu"
+  gz_topic_name: "/imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+
+# --- ROS -> Gazebo: wheel speed set-points for the four PI speed loops ---
+- ros_topic_name: "/wheel_fl_cmd"
+  gz_topic_name: "/model/omni_robot/joint/wheel_fl_joint/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/wheel_fr_cmd"
+  gz_topic_name: "/model/omni_robot/joint/wheel_fr_joint/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/wheel_rl_cmd"
+  gz_topic_name: "/model/omni_robot/joint/wheel_rl_joint/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "/wheel_rr_cmd"
+  gz_topic_name: "/model/omni_robot/joint/wheel_rr_joint/cmd_vel"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ

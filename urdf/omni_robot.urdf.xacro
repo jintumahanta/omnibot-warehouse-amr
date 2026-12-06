@@ -1,0 +1,304 @@
+<?xml version="1.0"?>
+<!--
+  omni_robot: GENERATED from the Fusion 360 CAD model (omni_cad/analysis/ros_export.py). Edit the CAD
+  spec and regenerate instead of editing this file.
+
+  CAD: 33 components, 5.74 kg, checked in Fusion (volumes within 0.32 %, COM within 0.35 mm).
+  Frames are unchanged from the original package: base_link at wheel-axle height, +x forward,
+  wheel frames with y = axle (outward) and x = rolling direction, so kinematics.py is still valid.
+
+  drive_mode:=wheels   (default) the four wheels drive the robot through friction:
+                       each wheel slides along its axle (mu, fdir1 = axle) and grips along its
+                       rolling direction (mu2), which is what the free rollers do.
+                       Each wheel joint has a torque-limited PI speed loop, like the real ESP32 loops.
+  drive_mode:=velocity (old behaviour, fallback) the base is moved by VelocityControl and the wheels
+                       only spin for show.
+-->
+<robot name="omni_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="drive_mode" default="wheels"/>
+  <xacro:property name="drive_mode" value="$(arg drive_mode)"/>
+  <xacro:property name="mesh_dir" value="$(find omni_robot)/meshes"/>
+
+  <!-- keep equal to kinematics.py -->
+  <xacro:property name="wheel_radius" value="0.05"/>
+
+  <!-- motor + gearbox: Pololu 37D 30:1 at the lowest battery voltage (10.5 V) -->
+  <xacro:property name="motor_torque_max" value="1.201"/>      <!-- N m at the wheel -->
+  <xacro:property name="wheel_kp" value="0.30"/>                  <!-- N m per rad/s -->
+  <xacro:property name="wheel_ki" value="3.0"/>
+  <!-- omni wheel friction: rubber rollers on the floor -->
+  <xacro:property name="mu_rolling" value="0.9"/>                 <!-- along the rolling direction -->
+  <xacro:property name="mu_axle" value="0.03"/>                   <!-- along the axle: rollers spin freely -->
+
+  <material name="aluminium"><color rgba="0.769 0.784 0.804 1"/></material>
+  <material name="steel"><color rgba="0.588 0.596 0.620 1"/></material>
+  <material name="motor"><color rgba="0.216 0.224 0.243 1"/></material>
+  <material name="rubber"><color rgba="0.110 0.110 0.118 1"/></material>
+  <material name="wheel"><color rgba="0.922 0.471 0.137 1"/></material>
+  <material name="battery"><color rgba="0.157 0.275 0.588 1"/></material>
+  <material name="pcb_red"><color rgba="0.667 0.137 0.137 1"/></material>
+  <material name="pcb_green"><color rgba="0.098 0.431 0.235 1"/></material>
+  <material name="pcb_black"><color rgba="0.118 0.118 0.133 1"/></material>
+  <material name="pcb_blue"><color rgba="0.118 0.314 0.627 1"/></material>
+  <material name="pcb_purple"><color rgba="0.373 0.216 0.588 1"/></material>
+  <material name="heatsink"><color rgba="0.451 0.471 0.502 1"/></material>
+  <material name="brass"><color rgba="0.784 0.647 0.314 1"/></material>
+  <material name="terminal"><color rgba="0.118 0.549 0.314 1"/></material>
+  <material name="black"><color rgba="0.086 0.086 0.094 1"/></material>
+  <material name="plastic"><color rgba="0.275 0.282 0.306 1"/></material>
+  <material name="estop_red"><color rgba="0.824 0.098 0.098 1"/></material>
+  <material name="estop_yellow"><color rgba="0.961 0.784 0.078 1"/></material>
+  <material name="led"><color rgba="0.157 0.902 0.431 1"/></material>
+
+  <!-- ========================= base_link (everything that does not spin) ========================= -->
+  <link name="base_link">
+    <visual name="aluminium">
+      <geometry><mesh filename="file://${mesh_dir}/base_aluminium.stl"/></geometry>
+      <material name="aluminium"/>
+    </visual>
+    <visual name="steel">
+      <geometry><mesh filename="file://${mesh_dir}/base_steel.stl"/></geometry>
+      <material name="steel"/>
+    </visual>
+    <visual name="motor">
+      <geometry><mesh filename="file://${mesh_dir}/base_motor.stl"/></geometry>
+      <material name="motor"/>
+    </visual>
+    <visual name="battery">
+      <geometry><mesh filename="file://${mesh_dir}/base_battery.stl"/></geometry>
+      <material name="battery"/>
+    </visual>
+    <visual name="pcb_red">
+      <geometry><mesh filename="file://${mesh_dir}/base_pcb_red.stl"/></geometry>
+      <material name="pcb_red"/>
+    </visual>
+    <visual name="brass">
+      <geometry><mesh filename="file://${mesh_dir}/base_brass.stl"/></geometry>
+      <material name="brass"/>
+    </visual>
+    <visual name="terminal">
+      <geometry><mesh filename="file://${mesh_dir}/base_terminal.stl"/></geometry>
+      <material name="terminal"/>
+    </visual>
+    <visual name="black">
+      <geometry><mesh filename="file://${mesh_dir}/base_black.stl"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual name="pcb_green">
+      <geometry><mesh filename="file://${mesh_dir}/base_pcb_green.stl"/></geometry>
+      <material name="pcb_green"/>
+    </visual>
+    <visual name="heatsink">
+      <geometry><mesh filename="file://${mesh_dir}/base_heatsink.stl"/></geometry>
+      <material name="heatsink"/>
+    </visual>
+    <visual name="pcb_black">
+      <geometry><mesh filename="file://${mesh_dir}/base_pcb_black.stl"/></geometry>
+      <material name="pcb_black"/>
+    </visual>
+    <visual name="pcb_blue">
+      <geometry><mesh filename="file://${mesh_dir}/base_pcb_blue.stl"/></geometry>
+      <material name="pcb_blue"/>
+    </visual>
+    <visual name="estop_yellow">
+      <geometry><mesh filename="file://${mesh_dir}/base_estop_yellow.stl"/></geometry>
+      <material name="estop_yellow"/>
+    </visual>
+    <visual name="estop_red">
+      <geometry><mesh filename="file://${mesh_dir}/base_estop_red.stl"/></geometry>
+      <material name="estop_red"/>
+    </visual>
+    <visual name="pcb_purple">
+      <geometry><mesh filename="file://${mesh_dir}/base_pcb_purple.stl"/></geometry>
+      <material name="pcb_purple"/>
+    </visual>
+    <visual name="plastic">
+      <geometry><mesh filename="file://${mesh_dir}/base_plastic.stl"/></geometry>
+      <material name="plastic"/>
+    </visual>
+    <visual name="led">
+      <geometry><mesh filename="file://${mesh_dir}/base_led.stl"/></geometry>
+      <material name="led"/>
+    </visual>
+    <collision name="chassis">
+      <origin xyz="0 0 0.0115" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.18" length="0.0830"/></geometry>
+    </collision>
+    <collision name="lidar">
+      <origin xyz="0 0 0.1037" rpy="0 0 0"/>
+      <geometry><box size="0.056 0.056 0.0413"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.00350 0.00079 0.00781" rpy="0 0 0"/>
+      <mass value="4.2635"/>
+      <inertia ixx="0.034697" ixy="0.000299222" ixz="0.000519587" iyy="0.0382219" iyz="-0.0002995" izz="0.0623152"/>
+    </inertial>
+  </link>
+
+  <xacro:macro name="omni_wheel" params="name x y yaw sign">
+    <link name="wheel_${name}_link">
+      <visual name="wheel">
+        <geometry><mesh filename="file://${mesh_dir}/wheel_wheel.stl"/></geometry>
+        <material name="wheel"/>
+      </visual>
+      <visual name="rubber">
+        <geometry><mesh filename="file://${mesh_dir}/wheel_rubber.stl"/></geometry>
+        <material name="rubber"/>
+      </visual>
+      <visual name="steel">
+        <geometry><mesh filename="file://${mesh_dir}/wheel_steel.stl"/></geometry>
+        <material name="steel"/>
+      </visual>
+      <!-- Wheel contact: a sphere = one smooth contact point, like the barrel rollers.
+           Left unnamed on purpose: the URDF->SDF converter only applies <gazebo reference> friction
+           to collisions whose name contains the link name (default: wheel_xx_link_collision).
+           v2.0 named it "contact" -> friction silently dropped -> isotropic grip (robot moved 1/2).
+           v2.1 wrote it as a raw SDF blob -> the converter dropped the collision -> no contact. -->
+      <collision>
+        <geometry><sphere radius="${wheel_radius}"/></geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0.00000 -0.00040 0.00004" rpy="0 0 0"/>
+        <mass value="0.3700"/>
+        <inertia ixx="0.0020512" ixy="-1.69472e-09" ixz="-2.69957e-07" iyy="0.00397711" iyz="-9.41352e-09" izz="0.00205107"/>
+      </inertial>
+    </link>
+    <joint name="wheel_${name}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="wheel_${name}_link"/>
+      <origin xyz="${x} ${y} 0" rpy="0 0 ${yaw}"/>
+      <axis xyz="0 ${sign} 0"/>
+    </joint>
+
+    <xacro:if value="${drive_mode == 'wheels'}">
+      <!-- omni wheel friction. fdir1 = the axle (wheel y axis, collision frame; it does not change
+           as the wheel turns). Along the axle (mu1): low, the rollers spin freely.
+           Rolling direction (mu2): rubber grip. -->
+      <gazebo reference="wheel_${name}_link">
+        <mu1>${mu_axle}</mu1>
+        <mu2>${mu_rolling}</mu2>
+        <fdir1>0 1 0</fdir1>
+      </gazebo>
+      <gazebo>
+        <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+          <joint_name>wheel_${name}_joint</joint_name>
+          <topic>/model/omni_robot/joint/wheel_${name}_joint/cmd_vel</topic>
+          <use_force_commands>true</use_force_commands>
+          <p_gain>${wheel_kp}</p_gain>
+          <i_gain>${wheel_ki}</i_gain>
+          <d_gain>0.0</d_gain>
+          <i_max>${motor_torque_max}</i_max>
+          <i_min>${-motor_torque_max}</i_min>
+          <cmd_max>${motor_torque_max}</cmd_max>
+          <cmd_min>${-motor_torque_max}</cmd_min>
+        </plugin>
+      </gazebo>
+    </xacro:if>
+    <xacro:if value="${drive_mode == 'velocity'}">
+      <gazebo reference="wheel_${name}_link">
+        <mu1>0.0</mu1>
+        <mu2>0.0</mu2>
+      </gazebo>
+      <gazebo>
+        <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+          <joint_name>wheel_${name}_joint</joint_name>
+          <topic>/model/omni_robot/joint/wheel_${name}_joint/cmd_vel</topic>
+        </plugin>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+
+  <!-- X layout, same frames and signs as the original package -->
+  <xacro:omni_wheel name="fl" x="0.1500" y="0.1500" yaw="-0.7853981634" sign="1"/>
+  <xacro:omni_wheel name="fr" x="0.1500" y="-0.1500" yaw="-2.3561944902" sign="-1"/>
+  <xacro:omni_wheel name="rl" x="-0.1500" y="0.1500" yaw="0.7853981634" sign="1"/>
+  <xacro:omni_wheel name="rr" x="-0.1500" y="-0.1500" yaw="2.3561944902" sign="-1"/>
+
+  <!-- ========================= sensors ========================= -->
+  <!-- RPLIDAR C1: scan plane 0.115 m above base_link (0.165 m above the floor) -->
+  <link name="lidar_link"/>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0 0 0.1150" rpy="0 0 0"/>
+  </joint>
+
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="0.0500 0.0000 0.0546" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ========================= Gazebo systems ========================= -->
+  <gazebo>
+    <!-- ground truth (world pose of the robot): used only to score the results, never by the robot -->
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <dimensions>2</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+  </gazebo>
+  <xacro:if value="${drive_mode == 'velocity'}">
+    <gazebo>
+      <plugin filename="gz-sim-velocity-control-system" name="gz::sim::systems::VelocityControl"/>
+    </gazebo>
+  </xacro:if>
+
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <topic>/scan</topic>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <lidar>
+        <scan>
+          <horizontal>
+            <!-- C1: 0.72 deg resolution at 10 Hz = 500 points per turn -->
+            <samples>500</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>12.0</max>
+          <resolution>0.015</resolution>
+        </range>
+        <noise>
+          <!-- datasheet accuracy +-30 mm, taken as about 2 sigma -->
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.015</stddev>
+        </noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <gz_frame_id>imu_link</gz_frame_id>
+      <topic>/imu</topic>
+      <update_rate>100</update_rate>
+      <always_on>true</always_on>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0.0</mean><stddev>0.0005</stddev><bias_mean>0.0002</bias_mean></noise></x>
+          <y><noise type="gaussian"><mean>0.0</mean><stddev>0.0005</stddev><bias_mean>0.0002</bias_mean></noise></y>
+          <z><noise type="gaussian"><mean>0.0</mean><stddev>0.0005</stddev><bias_mean>0.0002</bias_mean></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0.0</mean><stddev>0.017</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0.0</mean><stddev>0.017</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0.0</mean><stddev>0.017</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+</robot>

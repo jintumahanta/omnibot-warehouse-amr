@@ -1,0 +1,386 @@
+{
+  "total_mass_kg": 5.743533024280001,
+  "cog_m": [
+    -0.0025973794075410416,
+    0.000587892804536419,
+    0.0557926314714537
+  ],
+  "inertia_about_cog_kgm2": [
+    [
+      0.06919675454130814,
+      0.00030355660799539705,
+      0.0005500472714699008
+    ],
+    [
+      0.00030355660799539705,
+      0.07273339437214399,
+      -0.00031051228143491084
+    ],
+    [
+      0.0005500472714699008,
+      -0.00031051228143491084,
+      0.12968201643845084
+    ]
+  ],
+  "mass_by_group": {
+    "structure": 2.2835330242800023,
+    "drive": 2.28,
+    "electronics": 0.7670000000000001,
+    "sensor": 0.113,
+    "allowance": 0.3
+  },
+  "parts": {
+    "bottom_plate": {
+      "mass": 1.090369382400001,
+      "volume_cm3": 403.8405120000004,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "top_deck": {
+      "mass": 0.8251498512000007,
+      "volume_cm3": 305.6110560000003,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "deck_standoffs": {
+      "mass": 0.12,
+      "volume_cm3": 34.378460160000046,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "motor_FL": {
+      "mass": 0.2,
+      "volume_cm3": 66.6385566,
+      "group": "drive",
+      "link": "base_link"
+    },
+    "bracket_FL": {
+      "mass": 0.02421070236,
+      "volume_cm3": 8.9669268,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "saddle_FL": {
+      "mass": 0.03019620384000001,
+      "volume_cm3": 11.183779200000004,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "wheel_FL": {
+      "mass": 0.37,
+      "volume_cm3": 226.6074707328648,
+      "group": "drive",
+      "link": "wheel_FL"
+    },
+    "motor_FR": {
+      "mass": 0.2,
+      "volume_cm3": 66.67531772666666,
+      "group": "drive",
+      "link": "base_link"
+    },
+    "bracket_FR": {
+      "mass": 0.024295995359999996,
+      "volume_cm3": 8.998516799999999,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "saddle_FR": {
+      "mass": 0.030274896960000006,
+      "volume_cm3": 11.212924800000003,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "wheel_FR": {
+      "mass": 0.37,
+      "volume_cm3": 226.55895426661496,
+      "group": "drive",
+      "link": "wheel_FR"
+    },
+    "motor_RL": {
+      "mass": 0.2,
+      "volume_cm3": 66.67210027333334,
+      "group": "drive",
+      "link": "base_link"
+    },
+    "bracket_RL": {
+      "mass": 0.02430907362,
+      "volume_cm3": 9.003360599999999,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "saddle_RL": {
+      "mass": 0.030252087360000002,
+      "volume_cm3": 11.204476800000002,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "wheel_RL": {
+      "mass": 0.37,
+      "volume_cm3": 225.86598819759092,
+      "group": "drive",
+      "link": "wheel_RL"
+    },
+    "motor_RR": {
+      "mass": 0.2,
+      "volume_cm3": 66.67231999333333,
+      "group": "drive",
+      "link": "base_link"
+    },
+    "bracket_RR": {
+      "mass": 0.024237427499999995,
+      "volume_cm3": 8.976824999999998,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "saddle_RR": {
+      "mass": 0.030237403680000007,
+      "volume_cm3": 11.199038400000003,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "wheel_RR": {
+      "mass": 0.37,
+      "volume_cm3": 227.08454626302128,
+      "group": "drive",
+      "link": "wheel_RR"
+    },
+    "battery": {
+      "mass": 0.42,
+      "volume_cm3": 207.55200000000002,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "motor_driver_1": {
+      "mass": 0.05,
+      "volume_cm3": 20.164954466666657,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "motor_driver_2": {
+      "mass": 0.05,
+      "volume_cm3": 20.16564731666666,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "estop_relay": {
+      "mass": 0.03,
+      "volume_cm3": 18.199999999999996,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "fuse_holder": {
+      "mass": 0.01,
+      "volume_cm3": 6.750000000000003,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "raspberry_pi_5": {
+      "mass": 0.075,
+      "volume_cm3": 42.9574002,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "esp32_controller": {
+      "mass": 0.012,
+      "volume_cm3": 3.820914549999986,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "buck_converter": {
+      "mass": 0.03,
+      "volume_cm3": 5.115369279999984,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "power_switch": {
+      "mass": 0.02,
+      "volume_cm3": 3.6847814400000027,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "emergency_stop": {
+      "mass": 0.06,
+      "volume_cm3": 45.46539839999999,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "imu": {
+      "mass": 0.003,
+      "volume_cm3": 0.7199999999999954,
+      "group": "sensor",
+      "link": "base_link"
+    },
+    "lidar_mount": {
+      "mass": 0.03,
+      "volume_cm3": 58.91875,
+      "group": "structure",
+      "link": "base_link"
+    },
+    "lidar": {
+      "mass": 0.11,
+      "volume_cm3": 107.04058390400002,
+      "group": "sensor",
+      "link": "base_link"
+    },
+    "status_led": {
+      "mass": 0.01,
+      "volume_cm3": 4.800000000000008,
+      "group": "electronics",
+      "link": "base_link"
+    },
+    "wiring_fasteners": {
+      "mass": 0.3,
+      "volume_cm3": 0.0,
+      "group": "allowance",
+      "link": "base_link"
+    }
+  },
+  "links": {
+    "base_link": {
+      "mass": 4.263533024280002,
+      "com_world": [
+        -0.00350322789295718,
+        0.0007905476609983557,
+        0.05780611523738641
+      ],
+      "inertia_about_com_world": [
+        [
+          0.034697035311244434,
+          0.0002992219242847439,
+          0.0005195867213466189
+        ],
+        [
+          0.0002992219242847439,
+          0.03822187727857128,
+          -0.0002994996040105476
+        ],
+        [
+          0.0005195867213466189,
+          -0.0002994996040105476,
+          0.06231522154063298
+        ]
+      ]
+    },
+    "wheel_FL": {
+      "mass": 0.36999999999999983,
+      "com_world": [
+        0.14971819595421423,
+        0.14971474210315008,
+        0.05004065766538044
+      ],
+      "inertia_about_com_world": [
+        [
+          0.00031415097856119574,
+          6.295245269246694e-05,
+          -1.9754449832744395e-07
+        ],
+        [
+          6.295245269246694e-05,
+          0.0003141543680068061,
+          1.842317662571791e-07
+        ],
+        [
+          -1.9754449832744395e-07,
+          1.842317662571791e-07,
+          0.00025106750255033793
+        ]
+      ]
+    },
+    "wheel_FR": {
+      "mass": 0.3700000000000002,
+      "com_world": [
+        0.14973646949572872,
+        -0.14970879538361961,
+        0.049939286625191905
+      ],
+      "inertia_about_com_world": [
+        [
+          0.00031411737997465644,
+          -6.304443688485895e-05,
+          2.2951932826076947e-07
+        ],
+        [
+          -6.304443688485895e-05,
+          0.0003138473225646485,
+          3.2452982700478903e-07
+        ],
+        [
+          2.2951932826076947e-07,
+          3.2452982700478903e-07,
+          0.00025111300349554106
+        ]
+      ]
+    },
+    "wheel_RL": {
+      "mass": 0.3700000000000002,
+      "com_world": [
+        -0.14970792077854028,
+        0.14972583565716438,
+        0.04998787959662169
+      ],
+      "inertia_about_com_world": [
+        [
+          0.00031520247924421804,
+          -6.319409327260935e-05,
+          2.288532436234522e-07
+        ],
+        [
+          -6.319409327260935e-05,
+          0.0003150597454267799,
+          -7.075319030972781e-08
+        ],
+        [
+          2.288532436234522e-07,
+          -7.075319030972781e-08,
+          0.0002517611828268172
+        ]
+      ]
+    },
+    "wheel_RR": {
+      "mass": 0.37000000000000005,
+      "com_world": [
+        -0.14969811383510076,
+        -0.14971541568036717,
+        0.050001203269025796
+      ],
+      "inertia_about_com_world": [
+        [
+          0.00031437764300617144,
+          6.278007900769792e-05,
+          -4.848437125730413e-07
+        ],
+        [
+          6.278007900769792e-05,
+          0.0003141405467400191,
+          1.7788764689836854e-07
+        ],
+        [
+          -4.848437125730413e-07,
+          1.7788764689836854e-07,
+          0.00025082821999638724
+        ]
+      ]
+    }
+  },
+  "tip_over_accel_mps2": 25.91775418859529,
+  "wheel_loads_N": {
+    "FL": 13.896354397192079,
+    "FR": 13.787852091897173,
+    "RL": 14.38608930972057,
+    "RR": 14.273763169376993
+  },
+  "max_radius_m": 0.2367261983853538,
+  "height_m": 0.17429988591631368,
+  "overlaps": [],
+  "below_floor": [],
+  "lidar_scan_z_m": 0.165,
+  "lidar_blockers": [],
+  "wheel_bottom_z": {
+    "FL": 0.0,
+    "FR": 0.0,
+    "RL": 0.0,
+    "RR": 0.0
+  },
+  "n_bodies": 209,
+  "n_parts": 33
+}

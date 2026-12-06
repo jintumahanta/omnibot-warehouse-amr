@@ -1,0 +1,230 @@
+{
+  "sourced_specs": {
+    "motor family": "Pololu 12 V 37D metal gearmotors: 5.5 A stall, 0.2 A no-load (all ratios)",
+    "ratios": "19:1 530 rpm 8.5 kg.cm | 30:1 330 rpm 14 kg.cm | 50:1 200 rpm 21 kg.cm | 70:1 150 rpm 27 kg.cm",
+    "gearbox limits": "continuous load <= 10 kg.cm, instantaneous <= 25 kg.cm; keep continuous current <= 25 % of stall",
+    "encoder": "64 CPR on the motor shaft (1920 CPR at the 30:1 output)",
+    "driver": "Cytron MDD10A: 10 A continuous / 30 A peak (10 s) per channel, 5-30 V, 3.3 V logic OK, 84.5 x 62 mm",
+    "lidar": "RPLIDAR C1: 5 V, 230 mA, 1.15 W",
+    "pi5": "Raspberry Pi 5: ~6.5 W everyday load, 11.6 W peak, needs 5 V / 5 A supply"
+  },
+  "assumptions": {
+    "payload_kg": 3.0,
+    "crr": 0.04,
+    "accel": 1.0,
+    "yaw_accel": 3.0,
+    "ramp_grade": 0.05,
+    "mu": 0.6,
+    "v_max": 0.5,
+    "w_max": 1.5,
+    "speed_headroom": 1.2,
+    "rotor_inertia": 4e-06,
+    "v_batt_min": 10.5,
+    "v_batt_nom": 11.1,
+    "batt_wh": 55.5,
+    "batt_usable": 0.8,
+    "duty_moving": 0.6,
+    "buck_eff": 0.9,
+    "p_esp32": 0.5,
+    "p_led": 0.5,
+    "p_imu": 0.02,
+    "p_cooler": 0.5,
+    "p_drivers_idle": 0.4,
+    "p_pi_avg": 6.5,
+    "p_pi_peak": 11.6,
+    "p_lidar": 1.15
+  },
+  "mass_robot_kg": 5.743533024280001,
+  "mass_with_payload_kg": 8.743533024280001,
+  "wheel_inertia_about_axle": 0.00037710512597646795,
+  "yaw_inertia_loaded": 0.16218201643845084,
+  "required_wheel_speed_rad_s": 16.363961030678926,
+  "required_with_headroom_rad_s": 19.63675323681471,
+  "gear_ratio_study": {
+    "19": {
+      "no_load_rpm": 530,
+      "stall_Nm": 0.83356525,
+      "T_peak_Nm": 0.34078448709471626,
+      "T_cruise_Nm": 0.08577405896818684,
+      "cases": {
+        "x": {
+          "T_peak": 0.2409710217478533,
+          "T_cruise": 0.0606514187462997
+        },
+        "diagonal": {
+          "T_peak": 0.34078448709471626,
+          "T_cruise": 0.08577405896818684
+        },
+        "spin": {
+          "T_peak": 0.09473591449559536,
+          "T_cruise": 0.04288702948409342
+        },
+        "ramp": {
+          "T_peak": 0.1927508445214262,
+          "T_cruise": 0.08577405896818684
+        }
+      },
+      "max_wheel_speed_10V5_rad_s": 42.852672185150126,
+      "torque_sf_10V5": 2.1402664187213487,
+      "I_peak_A": 2.3667863212891804,
+      "I_cruise_A": 0.745371238222071,
+      "checks": {
+        "speed: reaches 19.6 rad/s at 10.5 V": true,
+        "torque safety factor >= 2 at 10.5 V": true,
+        "peak torque <= gearbox 25 kg.cm": true,
+        "cruise torque <= gearbox 10 kg.cm": true,
+        "cruise current <= 25 % of stall": true
+      },
+      "passes": true
+    },
+    "30": {
+      "no_load_rpm": 330,
+      "stall_Nm": 1.372931,
+      "T_peak_Nm": 0.38390448709471625,
+      "T_cruise_Nm": 0.08577405896818684,
+      "cases": {
+        "x": {
+          "T_peak": 0.27146146615261724,
+          "T_cruise": 0.0606514187462997
+        },
+        "diagonal": {
+          "T_peak": 0.38390448709471625,
+          "T_cruise": 0.08577405896818684
+        },
+        "spin": {
+          "T_peak": 0.12217731445988289,
+          "T_cruise": 0.04288702948409342
+        },
+        "ramp": {
+          "T_peak": 0.1927508445214262,
+          "T_cruise": 0.08577405896818684
+        }
+      },
+      "max_wheel_speed_10V5_rad_s": 28.07884337763251,
+      "torque_sf_10V5": 3.12920183374573,
+      "I_peak_A": 1.682007312532091,
+      "I_cruise_A": 0.531118251777686,
+      "checks": {
+        "speed: reaches 19.6 rad/s at 10.5 V": true,
+        "torque safety factor >= 2 at 10.5 V": true,
+        "peak torque <= gearbox 25 kg.cm": true,
+        "cruise torque <= gearbox 10 kg.cm": true,
+        "cruise current <= 25 % of stall": true
+      },
+      "passes": true
+    },
+    "50": {
+      "no_load_rpm": 200,
+      "stall_Nm": 2.0593965,
+      "T_peak_Nm": 0.5119044870947163,
+      "T_cruise_Nm": 0.08577405896818684,
+      "cases": {
+        "x": {
+          "T_peak": 0.36197113414449533,
+          "T_cruise": 0.0606514187462997
+        },
+        "diagonal": {
+          "T_peak": 0.5119044870947163,
+          "T_cruise": 0.08577405896818684
+        },
+        "spin": {
+          "T_peak": 0.20363601565257317,
+          "T_cruise": 0.04288702948409342
+        },
+        "ramp": {
+          "T_peak": 0.1927508445214262,
+          "T_cruise": 0.08577405896818684
+        }
+      },
+      "max_wheel_speed_10V5_rad_s": 17.453639605266016,
+      "torque_sf_10V5": 3.520133116486213,
+      "I_peak_A": 1.5174217697281684,
+      "I_cruise_A": 0.420745501185124,
+      "checks": {
+        "speed: reaches 19.6 rad/s at 10.5 V": false,
+        "torque safety factor >= 2 at 10.5 V": true,
+        "peak torque <= gearbox 25 kg.cm": true,
+        "cruise torque <= gearbox 10 kg.cm": true,
+        "cruise current <= 25 % of stall": true
+      },
+      "passes": false
+    },
+    "70": {
+      "no_load_rpm": 150,
+      "stall_Nm": 2.6477955,
+      "T_peak_Nm": 0.7039044870947162,
+      "T_cruise_Nm": 0.08577405896818684,
+      "cases": {
+        "x": {
+          "T_peak": 0.4977356361323124,
+          "T_cruise": 0.0606514187462997
+        },
+        "diagonal": {
+          "T_peak": 0.7039044870947162,
+          "T_cruise": 0.08577405896818684
+        },
+        "spin": {
+          "T_peak": 0.3258240674416085,
+          "T_cruise": 0.04288702948409342
+        },
+        "ramp": {
+          "T_peak": 0.1927508445214262,
+          "T_cruise": 0.08577405896818684
+        }
+      },
+      "max_wheel_speed_10V5_rad_s": 13.235615960728587,
+      "torque_sf_10V5": 3.2913855572400297,
+      "I_peak_A": 1.608981086946479,
+      "I_cruise_A": 0.37169094536620756,
+      "checks": {
+        "speed: reaches 19.6 rad/s at 10.5 V": false,
+        "torque safety factor >= 2 at 10.5 V": true,
+        "peak torque <= gearbox 25 kg.cm": true,
+        "cruise torque <= gearbox 10 kg.cm": true,
+        "cruise current <= 25 % of stall": true
+      },
+      "passes": false
+    }
+  },
+  "chosen_ratio": 30,
+  "sim_motor_model": {
+    "gain_rad_s_per_V": 2.8797932657906435,
+    "time_constant_loaded_s": 0.37520632832067785,
+    "time_constant_empty_s": 0.28081651779081224,
+    "max_wheel_speed_rad_s": 19.6,
+    "previous_report_model": "gain 1.667 rad/s/V, tau 0.15 s, limit 12 rad/s"
+  },
+  "encoder": {
+    "counts_per_output_rev": 1920,
+    "mm_per_count": 0.16362461737446837,
+    "max_count_rate_kHz": 8.580262502118421
+  },
+  "traction_limited_accel_mps2": 2.9430000000000005,
+  "power": {
+    "logic_5V_avg_W": 9.17,
+    "logic_5V_peak_W": 14.27,
+    "logic_from_batt_W": 10.588888888888889,
+    "motors_moving_W": 19.275636677574653,
+    "average_W": 23.31080909608816,
+    "usable_Wh": 44.400000000000006,
+    "runtime_h": 1.9046957922816532,
+    "standby_runtime_h": 4.193074501573977
+  },
+  "currents": {
+    "motor_peak_each_A": 1.682007312532091,
+    "motor_cruise_each_A": 0.531118251777686,
+    "battery_peak_A": 8.238082160181273,
+    "all_motors_stalled_A": 23.51005291005291,
+    "five_volt_peak_A": 2.798039215686275,
+    "driver_margin_x": 1.8181818181818181
+  },
+  "protection": {
+    "main_fuse_A": 15,
+    "wires": {
+      "battery -> fuse -> relay -> drivers": "16 AWG",
+      "driver -> motor": "20 AWG",
+      "5 V buck -> Pi 5 (GPIO 5 V pins)": "18 AWG"
+    },
+    "main_lead_drop_V_at_peak": 0.1087426845143928
+  }
+}
