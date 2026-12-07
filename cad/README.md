@@ -1,11 +1,10 @@
 # cad: from one design file to CAD, sizing and the simulated robot
 
 Everything about the physical robot starts from one file, `OmniBot/omni_spec.py`
-(dimensions, parts, masses). The same file is read by Fusion 360 and by plain Python, so the
-CAD model, the mass properties, the electrical sizing and the Gazebo robot cannot drift apart.
-
+(dimensions, parts, masses). The Fusion 360 model, the mass properties, the electrical sizing
+and the Gazebo robot all follow it, so they cannot drift apart.
 ```
-omni_spec.py ──► OmniBot.py (Fusion 360)   builds the assembly, checks it, exports STEP / f3d / images
+omni_spec.py 
       │
       ├──► analysis/mass_props.py           mass, centre of mass, inertia, overlap check, tip-over
       │          │                          (writes OmniBot/expected.json for the Fusion check)
@@ -25,7 +24,7 @@ held by wedge lugs in the hub), Pololu 37D 30:1 gearmotors with encoders on L-br
 cradles, 3S 5000 mAh LiPo, two Cytron MDD10A drivers, fuse, E-stop relay, Raspberry Pi 5, ESP32,
 5 V buck converter, power switch, E-stop button, IMU, RPLIDAR C1 on a riser, front status LED.
 
-Checked in Fusion 360 (the script prints this): all 32 components within 0.32 % volume and
+Checked in Fusion 360: all 32 components within 0.32 % volume and
 0.35 mm centre of mass of the analysis model, 0 interferences, 4 wheel joints.
 
 ![preview](analysis/out/preview_3d.png)
@@ -57,7 +56,6 @@ python3 analysis/mass_props.py      # mass properties + overlap check + expected
 python3 analysis/electrical.py      # sizing (reads mass_props.json)
 python3 analysis/ros_export.py      # URDF + meshes into the ROS package
 python3 analysis/check_urdf.py ..   # offline URDF check (both drive modes)
-# 2. Fusion 360: Shift+S -> OmniBot -> Run  (rebuilds the CAD and compares it with expected.json)
 ```
 
-Needs numpy, scipy, matplotlib and lxml. Fusion needs nothing extra.
+Needs numpy, scipy, matplotlib and lxml.
