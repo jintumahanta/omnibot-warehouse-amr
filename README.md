@@ -26,10 +26,10 @@ drop-off missions with Nav2. All results are measured against ground truth.
 |---|---|---|
 | ![top](docs/images/cad_top.png) | ![front](docs/images/cad_front.png) | ![side](docs/images/cad_side.png) |
 
-The whole design lives in one Python file (`cad/OmniBot/omni_spec.py`). A Fusion 360 script
-builds the assembly from it in one run: 33 components and 209 bodies, coloured, with wheel
-joints, exports (STEP, f3d, images) and a self-check. Fusion's volumes and centres of mass
-matched my analysis model within **0.32 % and 0.35 mm**, with **0 interferences**.
+The design parameters live in one file (`cad/OmniBot/omni_spec.py`), which the Fusion 360
+model, the analysis scripts and the simulation all follow. The Fusion 360 assembly has
+33 components and 209 bodies, with wheel joints. Its volumes and centres of mass matched my
+analysis model within **0.32 % and 0.35 mm**, with **0 interferences**.
 
 * **Chassis:** 4 mm aluminium base plate and 3 mm top deck (360 mm octagon) on four
   standoffs, with lightening and cable holes. 20 mm ground clearance.
@@ -181,7 +181,6 @@ Step by step: `ros2 launch omni_robot gazebo.launch.py`, then `slam.launch.py`, 
 `nav2.launch.py [mode:=locked]`, then `ros2 run omni_robot mission deliver` or
 `ros2 run omni_robot explore`. `drive_mode:=velocity` gives the older kinematic base.
 
-CAD: in Fusion 360, Shift+S → add the `cad/OmniBot` folder → Run.
 
 ## Design decisions and what went wrong
 
@@ -189,7 +188,8 @@ CAD: in Fusion 360, Shift+S → add the `cad/OmniBot` folder → Run.
   and bends the path (a 26.6° command became 14.5°). Scaling all four by the same factor keeps
   the direction.
 * **One spec file for everything.** The CAD, mass properties, sizing and URDF all read
-  `omni_spec.py`, so they cannot drift apart. Fusion checks itself against the analysis model.
+  `omni_spec.py`, so they cannot drift apart. The Fusion 360 model was checked against the
+  analysis model.
 * **The wheel friction took three attempts.**
   1. Friction tags on a collision I had named "contact": the converter only applies them to
      collisions whose name contains the link name, so they were silently dropped. The wheels
@@ -232,7 +232,7 @@ CAD: in Fusion 360, Shift+S → add the `cad/OmniBot` folder → Run.
 ## Repository layout
 
 ```
-cad/OmniBot/       Fusion 360 script + design spec (omni_spec.py)
+cad/OmniBot/       design spec (omni_spec.py)
 cad/analysis/      mass properties, electrical sizing, URDF/mesh export, offline URDF check
 hardware/          wiring diagram + WIRING.md (pin map, gauges, E-stop, bring-up)
 omni_robot/        ROS 2 nodes: kinematics, missions, drive test, frontier exploration
