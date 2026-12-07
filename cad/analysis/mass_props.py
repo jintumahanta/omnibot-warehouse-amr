@@ -4,7 +4,7 @@ Geometry verification + mass properties for the OmniBot spec (numpy).
   * Monte-Carlo volume, COM and inertia of every body / part / link
   * pairwise overlap check of every body against every other body
   * floor / footprint / LiDAR line-of-sight checks
-  * writes OmniBot/expected.json  (Fusion compares its own CAD against this)
+  * writes OmniBot/expected.json  
   * writes out/mass_props.json     (used for URDF + simulation)
   * renders out/preview_3d.png
 """
