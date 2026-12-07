@@ -11,7 +11,7 @@ drop-off missions with Nav2. All results are measured against ground truth.
 | | |
 |---|---|
 | **Autonomous mapping** | **96.1 %** of an unknown 14 × 10 m warehouse mapped in **151 s**, walls within 5.1 cm on average |
-| **Delivery missions** | **24 / 24** trips succeeded with wheel physics, noisy odometry and an EKF |
+| **Delivery missions** | **24 / 24** trips succeeded (12 omni + 12 car-like) with wheel physics, SLAM and an EKF fusing wheel odometry with a noisy gyro |
 | **Omni vs car-like** | **53 % less turning** and **2.6× closer stops** (3.3 cm vs 8.7 cm true error, 95 % intervals do not overlap) |
 | **Drive test** | all 7 moves within 0.2 cm and 0.1° of the command |
 | **Robot** | 5.74 kg, 360 mm octagon, 4 × 100 mm omni wheels at 45°, Pololu 37D 30:1 motors, Raspberry Pi 5 + ESP32, RPLIDAR C1 |
@@ -86,9 +86,11 @@ wire gauges, grounding and bring-up order are in [`hardware/WIRING.md`](hardware
 * **Wheel physics.** Each wheel grips along its rolling direction and slides along its axle,
   which is what the free rollers do. Each wheel joint has a torque-limited PI speed loop like
   the ESP32 firmware.
-* **Odometry is not perfect.** Measured wheel speeds give wheel odometry, which
-  `robot_localization` fuses with the IMU gyro in an EKF. Gazebo's exact pose is used only to
-  score results.
+* **Odometry from measured wheel speeds.** Wheel odometry is computed from the simulated wheel
+  speeds and fused with the noisy IMU gyro in a `robot_localization` EKF. No slip noise is added
+  to the wheels, so on this flat floor wheel odometry is nearly exact (drive test: within
+  0.2 cm); the localisation error in the results comes mainly from SLAM scan matching. Gazebo's
+  exact pose is used only to score results.
 * **Navigation.** `slam_toolbox` builds the map. Nav2 runs with the MPPI controller in Omni mode,
   or DiffDrive for the "locked" (car-like) comparison. The sensor model is the RPLIDAR C1:
   500 points per turn, 12 m, 10 Hz.
@@ -146,7 +148,14 @@ Mean ± standard deviation [95 % confidence interval], scored against Gazebo's t
 * **Localisation error is largest** on the legs that slide down the long aisle to pickup B
   (3.6–5.7 cm). My explanation, not yet tested: a corridor gives the LiDAR little to fix the
   position along it.
-* **The car-like robot is still faster** (18.6 s vs 21.0 s on full legs).
+* **The car-like robot is still faster** (18.6 s vs 21.0 s on full legs), and its final heading
+  error is slightly smaller (5.3° vs 6.6°).
+* **What the comparison measures.** The locked config changes the MPPI motion model (Omni →
+  DiffDrive) and also the critic set (adds PathAngle and PreferForward, drops Twirling, tighter
+  GoalAngle), which a car-like robot needs. The difference is therefore drive type plus the
+  tuning that goes with it, not drive type alone.
+* **About the confidence intervals.** The 12 trips per mode repeat the same four legs, so they
+  are not fully independent samples; the intervals are best read as approximate.
 
 Data: `docs/results/` (drive test, missions v1 and v2, summaries).
 
@@ -204,6 +213,14 @@ CAD: in Fusion 360, Shift+S → add the `cad/OmniBot` folder → Run.
 * SLAM loop closure is off; exploration is single-robot and greedy (nearest worthwhile
   frontier).
 * One warehouse, no moving obstacles.
+* Known config issue, found after the runs: `min_y_velocity_threshold` is 0.5 in
+  `nav2_params_omni.yaml` (a differential-drive default). Nav2 zeroes measured speed components
+  that are not above this threshold before passing them to the controller, so MPPI always saw a
+  sideways speed of 0. The robot still strafed (results above), but MPPI started each prediction
+  from the wrong speed. The fix is 0.001; the published results were produced with 0.5.
+* Nav2 allows 0.5 m/s forward and sideways at once (0.71 m/s), which needs about 20.5 rad/s at
+  the busiest wheel, above the 19.6 rad/s cap. The kinematics node scales all four wheels down,
+  so the direction is kept and the robot just moves slightly slower.
 * Sizing assumptions: 3 kg payload, rolling resistance 0.04, and an estimated rotor inertia
   (not published by Pololu).
 
